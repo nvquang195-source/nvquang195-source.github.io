@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "Sàn hộp Pibox · TCVN 5574:2018",
+  "short_name": "Sàn hộp Pibox",
+  "description": "Tính sàn hộp quy đổi tiết diện chữ I theo TCVN 5574:2018: uốn, cắt, xoắn, nứt, chọc thủng.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#01589d",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
