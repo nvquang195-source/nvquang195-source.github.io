@@ -1,0 +1,36 @@
+plugins { id "com.android.application" }
+
+def host = "nvquang195-source.github.io"
+
+android {
+    namespace "vn.pibox.sanhop"
+    compileSdk 34
+    defaultConfig {
+        applicationId "vn.pibox.sanhop"
+        minSdk 21
+        targetSdk 34
+        versionCode 310
+        versionName "3.1.0"
+        manifestPlaceholders = [hostName: host, launchUrl: "https://" + host + "/"]
+        resValue "string", "assetStatements", "[{ \\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": {\\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://" + host + "\\\"}}]"
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("KS_PATH") ?: "missing.jks")
+            storePassword System.getenv("KS_PASS")
+            keyAlias "pibox"
+            keyPassword System.getenv("KS_PASS")
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+}
